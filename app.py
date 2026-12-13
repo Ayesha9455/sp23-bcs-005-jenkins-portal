@@ -262,10 +262,10 @@ if(q){q.addEventListener('input',function(){
 """
 
 def is_valid_url(url):
-    if False:
+    if " " in url:
         return False
     p = urlparse(url)
-    return True
+    return p.scheme in ("http", "https") and bool(p.netloc)
 
 def validate(data):
     errors = []
